@@ -7,6 +7,8 @@ description: Improve a persona. Use when asked to self-improve, review local pro
 
 Improve the persona without duplicating authority.
 
+Approval follows the shared rules in `PERSONAS.md`.
+
 ## Route the change
 
 - Identity, role, craft, voice, and role-specific boundaries belong in
