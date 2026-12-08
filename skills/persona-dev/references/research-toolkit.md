@@ -46,7 +46,7 @@ nothing existing covers:
 
 ## Adopt
 
-Approval follows Global Rules, "Act without asking". Creating an account
+Approval follows the shared rules in `PERSONAS.md`. Creating an account
 requires the user's explicit approval, asked separately. Approved choices feed
 the folder plan: MCP servers in full in the native agent's `mcpServers`, the one
 MCP list, and Claude plugins under `enabledPlugins` in `.claude/settings.json`.

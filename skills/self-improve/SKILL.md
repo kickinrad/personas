@@ -7,7 +7,7 @@ description: Improve a persona. Use when asked to self-improve, review local pro
 
 Improve the persona without duplicating authority.
 
-Approval follows Global Rules, "Act without asking".
+Approval follows the shared rules in `PERSONAS.md`.
 
 ## Route the change
 

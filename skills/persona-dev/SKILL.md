@@ -34,7 +34,7 @@ private local context, and external knowledge sources distinct.
    publish.
 8. Inspect the tree and diff. No `CLAUDE.md` may exist in the folder or above
    it; it stops Claude Code from reading `AGENTS.md`.
-9. Approval follows Global Rules, "Act without asking". Ask separately before
+9. Approval follows the shared rules in `PERSONAS.md`. Ask separately before
    repository creation or changing existing persona private data.
 
 ## Evolve or reconcile
