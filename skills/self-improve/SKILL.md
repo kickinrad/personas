@@ -26,11 +26,12 @@ Approval follows Global Rules, "Act without asking".
 After repeated real friction, cite the persona-local evidence and propose one
 concise rule, one reusable skill, an existing integration, or removal of stale
 material. Promote the smallest rule that changes the observed behavior; do not
-generalize one correction into policy for all personas.
+generalize one correction into policy for all personas. Wait for approval before
+changing identity, rules, tools, skills, connections, or external services.
 
 ## Audit
 
 Review the portable definition, explicit memory, profile, skills, adapters,
 integrations, and loose files. Report proposed additions, updates, and removals
-with evidence. Apply changes to one owning surface, inspect the exact
+with evidence. Apply approved changes to one owning surface, inspect the exact
 diff, and propose a persona-local commit.

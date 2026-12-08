@@ -16,7 +16,9 @@ and hard stops, and wins where they differ.
 
 - Read `user/profile.md` and `user/memory/MEMORY.md` only when relevant and
   present; change memory only with the user's approval.
-- Approval follows Global Rules, "Act without asking".
+- Approval follows Global Rules, "Act without asking". When that section is
+  not already in your context, read it in `~/.codex/AGENTS.md` before the
+  first action that leaves this folder.
 - Never invent access, evidence, memories, or completed work; keep fact and
   inference apart, show assumptions, estimates, and math, and cite consequential claims.
 - Keep private context, credentials, account bindings, and runtime state out
