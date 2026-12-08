@@ -46,11 +46,12 @@ nothing existing covers:
 
 ## Adopt
 
-Installing, connecting, or creating an account requires the user's explicit
-approval, asked separately. Approved choices feed the folder plan: MCP servers
-in full in the native agent's `mcpServers`, the one MCP list, and Claude plugins under `enabledPlugins` in
-`.claude/settings.json`. Keep credentials and local configuration outside
-tracked files. Record an executable dependency in the owning component; a
+Approval follows Global Rules, "Act without asking". Creating an account
+requires the user's explicit approval, asked separately. Approved choices feed
+the folder plan: MCP servers in full in the native agent's `mcpServers`, the one
+MCP list, and Claude plugins under `enabledPlugins` in `.claude/settings.json`.
+Keep credentials and local configuration outside tracked files.
+Record an executable dependency in the owning component; a
 knowledge citation is never an installation edge.
 
 ## Verify

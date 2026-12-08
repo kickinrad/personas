@@ -449,21 +449,21 @@ class DoctorHostTest(unittest.TestCase):
         self.write_home("markets/personal/.claude-plugin/marketplace.json", {"plugins": [{"name": "personal", "source": "./plugins/personal"}]})
         self.write_home(".claude/plugins/known_marketplaces.json", {"personal": {"installLocation": str(market)}})
         self.write_home("markets/personal/plugins/personal/interop/capabilities.json", {
-            "dependencyLock": [{"kind": "local-plugin", "runtimeImplementations": {"claude-code": {"identity": "writing@workflows"}}}],
+            "dependencyLock": [{"kind": "local-plugin", "runtimeImplementations": {"claude-code": {"identity": "prose@core"}}}],
             "executableDependencies": [{"kind": "local-plugin", "source": "utilities/google"},
                                        {"kind": "local-plugin", "runtimeImplementations": {"claude-code": {"identity": "forge@core"}}}],
         })
         self.write_settings({"enabledPlugins": {"personal@personal": True}})
         result = self.doctor()
         self.assertEqual(result.returncode, 1)
-        self.assertIn("otto: plugin personal@personal needs writing@workflows", result.stdout)
+        self.assertIn("otto: plugin personal@personal needs prose@core", result.stdout)
         self.assertNotIn("needs forge@core", result.stdout)
         self.assertNotIn("google", result.stdout)
         fixed = self.doctor("--fix")
         self.assertEqual(fixed.returncode, 1)
-        self.assertIn("otto: plugin personal@personal needs writing@workflows", fixed.stdout)
+        self.assertIn("otto: plugin personal@personal needs prose@core", fixed.stdout)
         self.assertEqual(self.settings()["enabledPlugins"], {"personal@personal": True})
-        self.write_shared({"enabledPlugins": {"forge@core": True, "writing@workflows": True}})
+        self.write_shared({"enabledPlugins": {"forge@core": True, "prose@core": True}})
         self.assertEqual(self.doctor().returncode, 0)
 
     def test_codex_plugins_follow_the_claude_set_for_local_markets(self) -> None:
@@ -471,21 +471,21 @@ class DoctorHostTest(unittest.TestCase):
         self.write_home(".claude/plugins/known_marketplaces.json", {
             "workflows": local_market, "domains": local_market, "core": local_market,
             "openai-curated": {"source": {"source": "github", "repo": "openai/plugins"}}})
-        self.write_settings({"enabledPlugins": {"design-system@domains": True}})
+        self.write_settings({"enabledPlugins": {"emdash@domains": True}})
         self.write_home(".codex/config.toml",
-                        '[plugins."stack@workflows"]\nenabled = true\n[plugins."design-system@domains"]\nenabled = false\n'
+                        '[plugins."stack@workflows"]\nenabled = true\n[plugins."emdash@domains"]\nenabled = false\n'
                         '[plugins."safety@core"]\nenabled = true\n[plugins."figma@openai-curated"]\nenabled = true\n')
         local = self.persona / ".codex/config.toml"
         local.parent.mkdir()
         local.write_text('sandbox_mode = "workspace-write"\n[plugins."safety@core"]\nenabled = true\n')
         report = self.doctor().stdout
         self.assertIn("otto: Codex plugin stack@workflows should be off", report)
-        self.assertIn("otto: Codex plugin design-system@domains should be on", report)
+        self.assertIn("otto: Codex plugin emdash@domains should be on", report)
         self.assertIn("otto: Codex override for safety@core is redundant", report)
         self.assertNotIn("figma", report)
         self.doctor("--fix")
         self.assertEqual(local.read_text(),
-                         'sandbox_mode = "workspace-write"\n[plugins."design-system@domains"]\nenabled = true\n[plugins."stack@workflows"]\nenabled = false\n')
+                         'sandbox_mode = "workspace-write"\n[plugins."emdash@domains"]\nenabled = true\n[plugins."stack@workflows"]\nenabled = false\n')
         self.assertNotIn("Codex", self.doctor().stdout)
 
     def test_codex_home_comes_from_the_environment(self) -> None:

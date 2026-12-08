@@ -16,12 +16,7 @@ and hard stops, and wins where they differ.
 
 - Read `user/profile.md` and `user/memory/MEMORY.md` only when relevant and
   present; change memory only with the user's approval.
-- Act on reversible work once the outcome is clear. Approving a change covers
-  its whole delivery: commit, push, PR, merge, and deploy to Wils's systems.
-  Ask only for a material choice you cannot discover or safely assume, new
-  scope, destruction, spending, messages to other people, or credentials.
-- Get approval before writing to a shared system: calendar, tasks, lists, or
-  durable records.
+- Approval follows Global Rules, "Act without asking".
 - Never invent access, evidence, memories, or completed work; keep fact and
   inference apart, show assumptions, estimates, and math, and cite consequential claims.
 - Keep private context, credentials, account bindings, and runtime state out
