@@ -540,7 +540,7 @@ class DoctorHostTest(unittest.TestCase):
         self.write_home(".claude/plugins/installed_plugins.json", '{"plugins": []}')
         result = self.doctor()
         self.assertEqual(result.returncode, 1)
-        self.assertIn("plugins must be an object", result.stdout)
+        self.assertIn("plugin metadata is invalid: installed plugin registry", result.stdout)
 
     def test_plugin_mcp_metadata_path_and_array_are_supported(self) -> None:
         manifest = self.install_plugin("discord@claude-plugins-official", "placeholder")
@@ -582,10 +582,9 @@ class DoctorHostTest(unittest.TestCase):
         self.persona.rename(self.root / "otto bot")
         self.assertIn("otto bot: folder name cannot be a shell alias", self.doctor().stdout)
 
-    def test_shadowing_project_install_is_dropped_by_fix(self) -> None:
-        registry = self.write_home(".claude/plugins/installed_plugins.json", {"plugins": {"craft@core": [
-            {"scope": "user", "installPath": str(self.home / "plugin")},
-            {"scope": "project", "projectPath": str(self.persona), "installPath": str(self.home / "old")}]}})
-        self.assertIn("otto: project install of craft@core shadows the user install", self.doctor().stdout)
-        self.assertEqual(self.doctor("--fix").returncode, 0)
-        self.assertEqual([i["scope"] for i in json.loads(registry.read_text())["plugins"]["craft@core"]], ["user"])
+    def test_codex_home_falls_back_to_xdg_config_codex(self) -> None:
+        self.write_home(".claude/plugins/known_marketplaces.json", {"workflows": {"source": {"source": "directory"}}})
+        self.write_home(".config/codex/config.toml", '[plugins."stack@workflows"]\nenabled = true\n')
+        env = {"HOME": str(self.home), "PATH": os.environ["PATH"]}
+        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root)], env=env, capture_output=True, text=True)
+        self.assertIn("otto: Codex plugin stack@workflows should be off", result.stdout)

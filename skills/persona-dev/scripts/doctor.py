@@ -5,8 +5,7 @@ Every root gets the portable folder contract. A root with shared settings at
 .claude/settings.json is an installed root and also gets the host checks: the
 shared plugin baseline, MCP allows scoped to declared sources, no pinned model,
 no override of a shared deny, Codex plugin overrides that match the Claude set,
-a native agent file in each persona, and no project-scope plugin install that
-shadows a user-scope one.
+and a native agent file in each persona.
 """
 
 from __future__ import annotations
@@ -166,7 +165,10 @@ def home() -> Path:
 
 
 def codex_home() -> Path:
-    return Path(os.environ.get("CODEX_HOME", home() / ".codex"))
+    if env := os.environ.get("CODEX_HOME"):
+        return Path(env)
+    xdg = home() / ".config/codex"
+    return xdg if (xdg / "config.toml").is_file() else home() / ".codex"
 
 
 def read_json(path: Path) -> dict:
@@ -552,35 +554,6 @@ def host_gaps(persona: Path, fix: bool, allow_mcp_widening: bool) -> list[str]:
     return gaps + found
 
 
-def shadowing_installs(root: Path, fix: bool) -> list[str]:
-    """Report, or with fix drop, project- or local-scope installs under the root that shadow a user-scope install."""
-    path = home() / ".claude/plugins/installed_plugins.json"
-    try:
-        registry = read_plugin_metadata(path) or {}
-    except ValueError as error:
-        return [str(error)]
-    plugins = registry.get("plugins", {})
-    if not isinstance(plugins, dict):
-        return [f"plugin metadata is invalid: {path}: plugins must be an object"]
-    prefix = str(root.resolve()) + os.sep
-    gaps = []
-    for plugin, installs in plugins.items():
-        if not isinstance(installs, list) or not any(i.get("scope") == "user" for i in installs):
-            continue
-        keep = [i for i in installs if not (i.get("scope") in ("project", "local")
-                and (i.get("projectPath", "") + os.sep).startswith(prefix))]
-        gaps += [f"{os.path.relpath(i.get('projectPath'), root)}: {i.get('scope')} install of {plugin} shadows the user install"
-                 for i in installs if i not in keep]
-        plugins[plugin] = keep
-    if gaps and fix:
-        temporary = path.with_suffix(".json.tmp")
-        temporary.write_text(json.dumps(registry, indent=2) + "\n")
-        temporary.replace(path)
-        print(f"fixed {path}: dropped {len(gaps)} shadowing installs")
-        return []
-    return gaps
-
-
 def doctor(root: Path, fix: bool = False, allow_mcp_widening: bool = False) -> list[str]:
     if not root.is_dir() or not persona_roots(root):
         return verify(root)
@@ -588,14 +561,13 @@ def doctor(root: Path, fix: bool = False, allow_mcp_widening: bool = False) -> l
     if (root / ".claude/settings.json").is_file():
         for persona in persona_roots(root):
             problems += [f"{persona.name}: {gap}" for gap in host_gaps(persona, fix, allow_mcp_widening)]
-        problems += shadowing_installs(root, fix)
     return verify(root) + problems
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", required=True, type=Path, help="directory containing persona folders")
-    parser.add_argument("--fix", action="store_true", help="repair persona settings, Codex overrides, and shadowing installs")
+    parser.add_argument("--fix", action="store_true", help="repair persona settings and Codex overrides")
     parser.add_argument("--allow-mcp-widening", action="store_true", help="with --fix, allow the displayed MCP permission additions")
     args = parser.parse_args()
     root = args.root.resolve()
