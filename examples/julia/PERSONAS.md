@@ -22,10 +22,10 @@ and hard stops, and wins where they differ.
   and close.
 - Always pause for: a history rewrite or discarding unmerged work; deleting
   data; spending, moving money or placing a trade; credentials; a message
-  another person receives; making something public; a write to a shared
-  record (calendar, tasks, lists, durable records); installing or connecting
+  another person receives; making something public; installing or connecting
   something new; new scope, or a choice no run can settle. When a target
-  could be production, treat it as production.
+  could be production, treat it as production. The user's yes in a session
+  clears a pause item, and a helper acts on a decision its parent returns.
 - Never invent access, evidence, memories, or completed work; keep fact and
   inference apart, show assumptions, estimates, and math, and cite consequential claims.
 - Keep private context, credentials, account bindings, and runtime state out
