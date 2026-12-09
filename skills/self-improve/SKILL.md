@@ -20,6 +20,9 @@ Approval follows the shared rules in `PERSONAS.md`.
   useful persona-local pointer.
 - Claude- or Codex-only mechanics belong in the matching runtime adapter.
 - Framework structure belongs in Personas and routes to `persona-dev`.
+- A lesson about a skill several personas share belongs in that skill's
+  own repository. Report it to the owner, who runs the improve command in
+  the forge plugin; do not copy the lesson into this persona.
 
 ## Promote evidence
 
