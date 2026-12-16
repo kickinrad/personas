@@ -38,7 +38,9 @@ before removing them; something you customized may still have a job.
 
 ## Memory or local context is missing
 
-A clone or Cloud checkout doesn't include ignored `user/` files. Restore them
+A clone or Cloud checkout doesn't include ignored files. Run
+`persona-sync.py --persona PATH --apply` to write `PERSONAS.md`, the shared
+rules. A clone or Cloud checkout doesn't include `user/` either. Restore those
 from your private backup or provide the context in the conversation. Keep
 private profile and memory files out of Git. The runtime's own memory is
 separate; Personas doesn't copy it between Claude Code and Codex.
