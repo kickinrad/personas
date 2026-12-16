@@ -120,6 +120,7 @@ class RuntimeAdapterTest(unittest.TestCase):
             create_fixture(cloud, private_context=False)
             ignore = (local / ".gitignore").read_text(encoding="utf-8").splitlines()
             self.assertIn("user/", ignore)
+            self.assertIn("PERSONAS.md", ignore)
             self.assertTrue((local / "user/memory/MEMORY.md").is_file())
             self.assertFalse((cloud / "user").exists())
             self.assertTrue((cloud / "AGENTS.md").is_file())
@@ -156,6 +157,7 @@ class FolderContractTest(unittest.TestCase):
         (persona / "AGENTS.md").write_text("# Wren\n\nShared rules: @PERSONAS.md\n\n## Craft\n\n- **Instruments:** diffs, `grep -E 'x{2,3}'`\n- **Crew:** testing\n- **Proof:** CI\n", encoding="utf-8")
         (persona / "PERSONAS.md").write_text(VERIFIER.SHARED.read_text(encoding="utf-8"), encoding="utf-8")
         (persona / ".claude/settings.json").write_text("{}", encoding="utf-8")
+        (persona / ".gitignore").write_text("PERSONAS.md\n", encoding="utf-8")
         (persona / "skills/review/SKILL.md").write_text("---\nname: review\n---\n\nReview work.\n", encoding="utf-8")
         return persona
 
@@ -195,6 +197,18 @@ class FolderContractTest(unittest.TestCase):
             self.assertIn("private local context is tracked: .mcp.json", errors)
             self.assertIn(f"delete {root.parent / 'CLAUDE.md'}", errors)
 
+    def test_generated_shared_rules_are_present_but_never_tracked(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            persona = self.create_persona(root)
+            subprocess.run(["git", "init", "-q"], cwd=persona, check=True)
+            subprocess.run(["git", "add", "."], cwd=persona, check=True)
+            self.assertEqual(VERIFIER.verify(root), [])
+            subprocess.run(["git", "add", "-f", "PERSONAS.md"], cwd=persona, check=True)
+            self.assertEqual(VERIFIER.verify(root), ["wren: PERSONAS.md is generated; untrack it with git rm --cached PERSONAS.md"])
+            (persona / "PERSONAS.md").unlink()
+            self.assertEqual(VERIFIER.verify(root), ["wren: PERSONAS.md is missing; run persona-sync.py --apply"])
+
     def test_tracked_private_context_fails(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -211,7 +225,7 @@ class FolderContractTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             persona = self.create_persona(root)
-            (persona / ".gitignore").write_text("user/*\n!user/register/\n", encoding="utf-8")
+            (persona / ".gitignore").write_text("PERSONAS.md\nuser/*\n!user/register/\n", encoding="utf-8")
             (persona / "user/register").mkdir(parents=True)
             (persona / "user/register/issues.json").write_text("[]", encoding="utf-8")
             (persona / "user/profile.md").write_text("private", encoding="utf-8")

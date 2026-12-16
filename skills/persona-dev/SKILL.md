@@ -22,16 +22,15 @@ private local context, and external knowledge sources distinct.
    before approval.
 6. After approval, create:
    - `AGENTS.md`: identity, role, craft, voice, and role-specific boundaries;
-   - `PERSONAS.md`, the shared rules, written by the sync helper below;
+   - `PERSONAS.md`, the shared rules, generated and Git-ignored;
    - `.claude/agents/<name>.md`, the native agent;
    - minimal `.claude/settings.json` and `.codex/config.toml`;
    - `skills/` for portable role workflows;
    - `evals/` with one synthetic case graded by the Craft's Proof;
    - `user/` for profile, memory, and private evals, ignored by default,
      from `assets/profile-template.md` and `assets/memory-template.md`.
-7. Replace every placeholder with reviewed content. Add no hook for symmetry,
-   reminders, drift, or memory simulation. Keep everything tracked safe to
-   publish.
+7. Replace every placeholder. Add no hook for symmetry,
+   reminders, drift, or memory simulation. Keep tracked files publishable.
 8. Inspect the tree and diff. No `CLAUDE.md` may exist in the folder or above
    it; it stops Claude Code from reading `AGENTS.md`.
 9. Approval follows the shared rules in `PERSONAS.md`. Ask separately before
@@ -39,7 +38,7 @@ private local context, and external knowledge sources distinct.
 
 ## Evolve or reconcile
 
-Inspect the folder first and edit only the owning surface, written per
+Inspect first; edit only the owning surface, written per
 `references/writing.md`; `self-improve`'s
 "Route the change" list owns routing. Classify each difference from the
 current contract as adapter drift, persona-owned customization, obsolete
@@ -52,15 +51,17 @@ persona-owned meaning and `user/`; a re-included `user/` is persona-owned.
 MCP servers, and points at `AGENTS.md`. Link it into `~/.claude/agents/`;
 render the Codex agent from it.
 
-`scripts/persona-sync.py --persona PATH` reports drift for `PERSONAS.md` and
-the `mcp_servers` tables of the tracked `.codex/config.toml`; add `--apply`
+`scripts/persona-sync.py --persona PATH` reports drift for `PERSONAS.md`, its
+`.gitignore` line, and the
+`mcp_servers` tables of the tracked `.codex/config.toml`; add `--apply`
 only after approval. It projects the native agent's `mcpServers`, the one
 MCP list, minus global ones; hand-written variants and overrides stay.
+Run it after a clone, new worktree, or plugin update.
 
 ## Evaluate
 
-Evals are optional; run them when Wils asks or a change is risky. The Craft's
-Proof is the outside judge; never grade the persona yourself. Prefer
+Run optional evals when Wils asks or a change is risky. The Craft's
+Proof is the outside judge; never self-grade. Prefer
 deterministic graders (`regex`, `tool_used`) over noisy `llm` rubrics. Run
 once, without a plain-Claude arm:
 
@@ -75,6 +76,6 @@ Tracked `evals/` hold synthetic cases; mock allowlisted tools in
 
 ## Verify
 
-Read the folder as a user would. Run `scripts/doctor.py --root
+Run `scripts/doctor.py --root
 PERSONAS_ROOT` (`--fix` repairs), the Verify controls in
 `references/research-toolkit.md` for each approved capability, and the framework tests when changing the framework.

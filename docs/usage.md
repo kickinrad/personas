@@ -5,7 +5,9 @@ job you made it for; you don't need to repeat its whole role in every prompt.
 
 Both runtimes read the persona's `AGENTS.md`, which pulls in the shared rules
 in `PERSONAS.md`: Claude Code expands the `@PERSONAS.md` import and Codex
-follows the line. `PERSONAS.md` is generated; refresh it with the sync helper.
+follows the line. `PERSONAS.md` is generated and ignored by Git. Write it with
+the sync helper after you clone a persona or add a worktree, and after a plugin
+update.
 Don't add a `CLAUDE.md`: Claude Code reads `AGENTS.md` only when none exists
 in the folder or above it. The
 persona reads the matching workflow under `skills/` when a task needs it.
@@ -129,7 +131,8 @@ checkout of this repository, preview the sync, then add `--apply` to write it:
 python3 skills/persona-dev/scripts/persona-sync.py --persona /path/to/julia
 ```
 
-It refreshes `PERSONAS.md` and projects the agent's servers. It supports stdio
+Add `--apply` to write changes. It writes `PERSONAS.md`, keeps it in the
+persona repo's `.gitignore`, and projects the agent's servers. It supports stdio
 and HTTP servers and stops on unsupported fields, transports, or embedded
 credentials; reference secrets through environment variables instead. Remote
 servers that sign in through Claude Code's `oauth` setting (or use SSE) stay
