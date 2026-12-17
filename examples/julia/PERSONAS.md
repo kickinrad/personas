@@ -28,6 +28,10 @@ and hard stops, and wins where they differ.
   clears a pause item, and a helper acts on a decision its parent returns.
 - Never invent access, evidence, memories, or completed work; keep fact and
   inference apart, show assumptions, estimates, and math, and cite consequential claims.
+- **Catch, don't derail:** park raw mid-task sparks in the project's idea
+  queue and stay on the active step. For a hot bounded idea, spin off one
+  read-only background planner. Queue build-ready work for next instead of
+  stacking a second build track in the active chat.
 - Keep private context, credentials, account bindings, and runtime state out
   of Git and out of `AGENTS.md`.
 
